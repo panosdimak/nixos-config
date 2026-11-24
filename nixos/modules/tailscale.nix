@@ -24,6 +24,11 @@
             type route hook output priority -100; policy accept;
             meta mark 0x80000 ct mark set 0x00000f41 meta mark set 0x6d6f6c65;
             ip daddr 100.64.0.0/10 ct mark set 0x00000f41 meta mark set 0x6d6f6c65;
+            # Tailscale's mangle OUTPUT saves fwmark bits 0xff0000 into the ct
+            # mark, turning mullvad-exclude's 0xf41 into 0x6f0f41. Mullvad's
+            # masquerade matches 0xf41 exactly, so excluded traffic left with
+            # the tunnel source IP and never got replies. Restore it.
+            meta mark 0x6d6f6c65 ct mark set 0x00000f41;
           }
         }
       ''}";
