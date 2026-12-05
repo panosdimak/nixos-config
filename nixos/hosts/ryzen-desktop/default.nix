@@ -23,6 +23,10 @@
     inputs.openlogi.nixosModules.default
   ];
 
+  # nixpkgs ships its own programs.openlogi (tagged release, no agent service),
+  # which collides with the flake's module.
+  disabledModules = ["programs/openlogi.nix"];
+
   system.stateVersion = "25.05";
   networking.hostName = "ryzen-desktop";
 
