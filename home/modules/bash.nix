@@ -36,7 +36,7 @@
 
     shellAliases = {
       # NixOS
-      nixbuildflake = "sudo nixos-rebuild switch --flake ~/nixos-config#$(hostname)";
+      nixbuildflake = "sudo nixos-rebuild switch -L --flake ~/nixos-config#$(hostname)";
       nixclean = "sudo nix-collect-garbage -d";
       nixoptimize = "nix-store --optimise";
 
