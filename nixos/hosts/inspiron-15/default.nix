@@ -11,6 +11,7 @@
   ../../modules/intel.nix
   ../../modules/audio.nix
   ../../modules/power-management.nix
+  ../../modules/distributed-builds.nix
   ];
 
   system.stateVersion = "25.05";

@@ -18,6 +18,7 @@
     ../../modules/radicale.nix
     ../../modules/home-assistant.nix
     ../../modules/openssh.nix
+    ../../modules/remote-builder.nix
 
     inputs.openlogi.nixosModules.default
   ];
