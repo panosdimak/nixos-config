@@ -19,6 +19,13 @@
   # having the laptop upload them
   nix.settings.builders-use-substitutes = true;
 
+  # Reuse whatever the desktop already built (unfree packages, overlays) instead
+  # of fetching or building it again. Tried after the public caches. Unsigned,
+  # but no less trusted than the outputs it builds for us anyway.
+  nix.settings.substituters = [
+    "ssh-ng://nixremote@ryzen-desktop?ssh-key=/root/.ssh/nixremote&priority=50&trusted=true"
+  ];
+
   programs.ssh.knownHosts.ryzen-desktop = {
     hostNames = ["ryzen-desktop" "ryzen-desktop.tail763d44.ts.net" "100.122.188.4"];
     publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBfm+jhoY0zQGzy7ETq3crEgWpWH7+jst6v7yqfIldZc";
