@@ -1,6 +1,8 @@
-{ config, pkgs, ...}:
-
-let
+{
+  config,
+  pkgs,
+  ...
+}: let
   # REAPER's SWELL has a race in X11 selection handling under XWayland:
   # on Ctrl+C of a recorded media item, it feeds GDK a GdkWindow that's
   # already being destroyed, the follow-up ChangeProperty hits a dead X
@@ -11,18 +13,21 @@ let
   # crash scope further. Both together: stable.
   reaper-x11 = pkgs.symlinkJoin {
     name = "reaper-x11";
-    paths = [ pkgs.reaper ];
-    nativeBuildInputs = [ pkgs.makeWrapper ];
+    # Link PipeWire's libjack instead of jackd's, so REAPER's JACK mode works
+    # without services.pipewire.jack.enable.
+    paths = [(pkgs.reaper.override {jackLibrary = pkgs.pipewire.jack;})];
+    nativeBuildInputs = [pkgs.makeWrapper];
     postBuild = ''
       wrapProgram $out/bin/reaper \
         --set GDK_BACKEND x11 \
         --set GDK_SYNCHRONIZE 1
     '';
   };
-in
-{
+in {
   home.packages = with pkgs; [
-    wineWow64Packages.staging winetricks protontricks
+    wineWow64Packages.staging
+    winetricks
+    protontricks
     yabridge
     yabridgectl
     reaper-x11
