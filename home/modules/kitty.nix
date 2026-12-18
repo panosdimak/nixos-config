@@ -17,7 +17,7 @@
       scrollback_lines = 10000;
       enable_audio_bell = false;
 
-      cursor_shape = "block";
+      cursor_shape = "beam";
       cursor_blink_interval = "0.5";
       cursor_trail = 10;
       cursor_trail_start_threshold = 0;
