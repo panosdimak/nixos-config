@@ -43,5 +43,9 @@
         sensitivity = -0.5;
       }
     ];
+
+    # Auto mode falls back to software cursors on NVIDIA, and those get baked
+    # into grim/hyprshot captures (pointer shows up where the region drag ends).
+    config.cursor.no_hardware_cursors = 0;
   };
 }
