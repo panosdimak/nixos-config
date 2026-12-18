@@ -197,8 +197,7 @@ end
 
 hl.bind("ALT + Tab", hl.dsp.focus({ workspace = "previous" }))
 
--- Overview (standalone quickshell-overview)
-hl.bind(mainMod .. " + Tab", hl.dsp.exec_cmd("qs ipc -c overview call overview toggle"))
+-- Overview (hyprexpo): bound in its own section below
 
 -- Next / prev workspace
 hl.bind(mainMod .. " + bracketright", hl.dsp.focus({ workspace = "r+1" }))
@@ -260,6 +259,88 @@ hl.define_submap("resize", function()
   hl.bind("down", hl.dsp.window.resize({ x = 0, y = 30, relative = true }), { repeating = true })
   hl.bind("escape", hl.dsp.submap("reset"))
 end)
+
+--------------------------------------------------------------------- overview
+-- hyprexpo, loaded by Home Manager ahead of this file. If it failed to load
+-- (built for a different Hyprland), skip the whole section rather than leave
+-- config errors and a dead Super+Tab.
+if hl.plugin and hl.plugin.hyprexpo then
+  local expo = hl.plugin.hyprexpo
+
+  -- Pull hex values out of the matugen palette, with fallbacks for when
+  -- colors.lua is missing or older than these keys.
+  local function hex(name, fallback)
+    return (colors[name] or ""):match("%x%x%x%x%x%x") or fallback
+  end
+  local primary = hex("primary", "aad291")
+  local secondary = hex("secondary", "bccbb0")
+  local fg = hex("foreground", "e0e4d6")
+  local bg = hex("background", "11140e")
+  local container = hex("surface_container", "1e201a")
+  local function rgba(h, a)
+    return "rgba(" .. h .. a .. ")"
+  end
+
+  hl.config({
+    plugin = {
+      hyprexpo = {
+        -- fixed 3x3 grid starting at workspace 1; it grows a column when
+        -- opened from workspace 10
+        workspace_method = "first 1",
+        columns = 3,
+        gaps_out = 3, -- keeps the top row's selection border on screen
+        border_width = 3,
+        tile_rounding = 4, -- same as decoration.rounding
+        tile_rounding_power = 4.0,
+
+        bg_col = rgba(bg, "ff"),
+        border_color_focus = rgba(primary, "ff"), -- keyboard selection
+        border_color_current = rgba(secondary, "cc"),
+        border_color_hover = rgba(fg, "66"),
+
+        label_color_default = rgba(fg, "ff"),
+        label_color_hover = rgba(fg, "ff"),
+        label_color_focus = rgba(primary, "ff"),
+        label_color_current = rgba(secondary, "ff"),
+        workspace_number_color = rgba(fg, "ff"),
+        label_bg_color = rgba(container, "b3"),
+        selection_label_color = rgba(primary, "ff"),
+
+        drag_drop_proxy_color = rgba(primary, "24"),
+        drag_drop_proxy_active_color = rgba(primary, "40"),
+        drag_drop_proxy_border_color = rgba(primary, "ee"),
+        drag_drop_source_border_color = rgba(primary, "ee"),
+        drag_drop_proxy_rounding = 4,
+      },
+    },
+  })
+
+  hl.bind(mainMod .. " + Tab", function()
+    expo.expo("toggle")
+  end)
+
+  -- hyprexpo switches to this submap while the overview is open
+  hl.define_submap("hyprexpo", function()
+    local function move(direction)
+      return function()
+        expo.kb_focus(direction)
+      end
+    end
+    for key, direction in pairs({ left = "left", right = "right", up = "up", down = "down", h = "left", l = "right", k = "up", j = "down" }) do
+      hl.bind(key, move(direction))
+    end
+    hl.bind("return", function()
+      expo.kb_confirm()
+    end)
+    hl.bind("escape", function()
+      expo.expo("cancel")
+    end)
+    -- the normal Super+Tab bind doesn't fire inside the submap
+    hl.bind(mainMod .. " + Tab", function()
+      expo.expo("toggle")
+    end)
+  end)
+end
 
 --------------------------------------------------------------------- window rules
 hl.window_rule({ match = { class = ".*" }, suppress_event = "maximize" })

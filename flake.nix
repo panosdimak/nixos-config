@@ -46,9 +46,9 @@
       url = "github:AprilNEA/OpenLogi?dir=packaging";
     };
 
-    # Standalone Quickshell workspace overview (DMS's is broken on Hyprland)
-    quickshell-overview = {
-      url = "github:Shanu-Kumawat/quickshell-overview";
+    # Workspace overview plugin, pinned to the commit for the current Hyprland
+    hyprexpo = {
+      url = "github:sandwichfarm/hyprexpo/d54a70dcb75bd6812dc4609815e57943eafa8f51";
       flake = false;
     };
   };

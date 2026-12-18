@@ -41,7 +41,3 @@ post_hook = "pkill -USR1 -x nvim || true"
 [templates.zed]
 input_path = "/home/panos/.config/matugen/templates/zed-colors.json"
 output_path = "/home/panos/.config/zed/themes/matugen.json"
-
-[templates.quickshell]
-input_path = "/home/panos/.config/matugen/templates/quickshell-colors.qml"
-output_path = "/home/panos/.config/quickshell/overview/common/Appearance.colors.qml"

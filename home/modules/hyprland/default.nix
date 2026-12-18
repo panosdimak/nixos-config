@@ -1,16 +1,9 @@
 {
   config,
   inputs,
+  pkgs,
   ...
 }: {
-  # Symlink the quickshell-overview module files into ~/.config/quickshell/overview.
-  # recursive = true so the directory is real and the user can drop in a config.json
-  # alongside the read-only symlinks if they want to override defaults.
-  xdg.configFile."quickshell/overview" = {
-    source = inputs.quickshell-overview;
-    recursive = true;
-  };
-
   # Hyprland (user-scoped config via Home Manager)
   wayland.windowManager.hyprland = {
     enable = true;
@@ -21,7 +14,10 @@
 
     configType = "lua";
 
-    plugins = [];
+    # Workspace overview on Super+Tab; configured in hyprland.lua.
+    plugins = [
+      (pkgs.callPackage "${inputs.hyprexpo}/default.nix" {})
+    ];
 
     settings = {
       # Autostart, rendered as a Lua local that hyprland.lua loops over in its
@@ -31,7 +27,6 @@
         "hypridle"
         "vicinae server"
         "hyprctl setcursor Bibata-Modern-Classic 24"
-        "qs -c overview"
       ];
 
       # Each _args pair becomes one hl.env(name, value) call.

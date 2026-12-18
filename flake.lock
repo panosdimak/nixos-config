@@ -80,6 +80,23 @@
         "type": "github"
       }
     },
+    "hyprexpo": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1794331660,
+        "narHash": "sha256-/TcwCR4oiCwCFgKq/VpSdjE1uJ/DZKzl3r8xfj8Zup4=",
+        "owner": "sandwichfarm",
+        "repo": "hyprexpo",
+        "rev": "d54a70dcb75bd6812dc4609815e57943eafa8f51",
+        "type": "github"
+      },
+      "original": {
+        "owner": "sandwichfarm",
+        "repo": "hyprexpo",
+        "rev": "d54a70dcb75bd6812dc4609815e57943eafa8f51",
+        "type": "github"
+      }
+    },
     "musnix": {
       "inputs": {
         "nixpkgs": [
@@ -189,31 +206,15 @@
         "url": "https://github.com/quickshell-mirror/quickshell"
       }
     },
-    "quickshell-overview": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1796225080,
-        "narHash": "sha256-L4kGuFhn7Sq2JEIiQEblS6GV1KQbOhs4e5iiPj9Mw+w=",
-        "owner": "Shanu-Kumawat",
-        "repo": "quickshell-overview",
-        "rev": "4fc131d7eedb594cf9b4c2a081e65b82a036751f",
-        "type": "github"
-      },
-      "original": {
-        "owner": "Shanu-Kumawat",
-        "repo": "quickshell-overview",
-        "type": "github"
-      }
-    },
     "root": {
       "inputs": {
         "claude-desktop": "claude-desktop",
         "home-manager": "home-manager",
+        "hyprexpo": "hyprexpo",
         "musnix": "musnix",
         "nixpkgs": "nixpkgs",
         "openlogi": "openlogi",
         "quickshell": "quickshell",
-        "quickshell-overview": "quickshell-overview",
         "zen-browser": "zen-browser"
       }
     },
