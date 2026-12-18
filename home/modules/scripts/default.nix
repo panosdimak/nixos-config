@@ -1,4 +1,5 @@
 {
+  config,
   lib,
   pkgs,
   osConfig,
@@ -16,6 +17,7 @@ in {
   home.packages =
     [
       (script "yt-ts" (with pkgs; [yt-dlp jq wl-clipboard coreutils gnused]))
+      (script "clip-to-phone" (with pkgs; [config.services.kdeconnect.package coreutils findutils gnugrep libnotify wl-clipboard]))
     ]
     ++ lib.optionals isLaptop [
       (script "clip-to-desktop" (with pkgs; [coreutils gnugrep libnotify openssh wl-clipboard]))

@@ -227,6 +227,8 @@ hl.bind(mainMod .. " + ESCAPE", hl.dsp.exec_cmd("dms ipc call powermenu toggle")
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("hyprshot -m region -z --clipboard-only"))
 hl.bind(mainMod .. " + SHIFT + D", hl.dsp.exec_cmd([[f="$HYPRSHOT_DIR/screenshot-$(date +%Y-%m-%d_%H-%M-%S).png"; mkdir -p "$HYPRSHOT_DIR" && wl-paste -t image/png > "$f" && notify-send -a Hyprshot -i "$f" "Screenshot saved" "$f" || rm -f "$f"]]))
 hl.bind(mainMod .. " + SHIFT + E", hl.dsp.exec_cmd("wl-paste -t image/png | swappy -f -"))
+-- Clipboard to the phone over KDE Connect (images as a file, text as clipboard)
+hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd("clip-to-phone"))
 -- Whole screen, saved and copied (no -z: nothing to select, so nothing to freeze)
 hl.bind("PRINT", hl.dsp.exec_cmd("hyprshot -m output -m active"))
 -- OCR a region to the clipboard (--raw, not -r: hyprshot declares -r as taking an
