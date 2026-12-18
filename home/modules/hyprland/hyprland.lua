@@ -296,7 +296,7 @@ if hl.plugin and hl.plugin.hyprexpo then
         bg_col = rgba(bg, "ff"),
         border_color_focus = rgba(primary, "ff"), -- keyboard selection
         border_color_current = rgba(secondary, "cc"),
-        border_color_hover = rgba(fg, "66"),
+        border_color_hover = rgba(fg, "cc"),
 
         label_color_default = rgba(fg, "ff"),
         label_color_hover = rgba(fg, "ff"),
