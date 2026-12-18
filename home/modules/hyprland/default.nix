@@ -28,8 +28,6 @@
       # hyprland.start hook — Hyprland's Lua API has no exec-once. Hosts append
       # to this list the way they used to append to exec-once.
       autostart._var = [
-        "nm-applet"
-        "blueman-applet"
         "hypridle"
         "vicinae server"
         "hyprctl setcursor Bibata-Modern-Classic 24"
