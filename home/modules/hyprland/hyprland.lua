@@ -131,27 +131,30 @@ hl.config({
 --------------------------------------------------------------------- animations
 hl.curve("modern", { type = "bezier", points = { { 0.55, 0.12 }, { 0, 0.93 } } })
 hl.curve("snappy", { type = "bezier", points = { { 0.1, 0.9 }, { 0.1, 1 } } })
+hl.curve("quint", { type = "bezier", points = { { 0.22, 1 }, { 0.36, 1 } } })
+hl.curve("smooth", { type = "bezier", points = { { 0.33, 1 }, { 0.68, 1 } } })
 hl.curve("layers", { type = "bezier", points = { { 0.32, 0.5 }, { 0.05, 0.97 } } })
-hl.curve("rubber", { type = "spring", mass = 1, stiffness = 90, dampening = 10 })
 
--- windows
-hl.animation({ leaf = "windowsIn", enabled = true, speed = 2, bezier = "snappy", style = "popin" })
-hl.animation({ leaf = "windowsOut", enabled = true, speed = 4, bezier = "snappy", style = "popin" })
+-- windows: small popin plus a fade instead of growing from a dot
+hl.animation({ leaf = "windowsIn", enabled = true, speed = 2, bezier = "smooth", style = "popin 85%" })
+hl.animation({ leaf = "windowsOut", enabled = true, speed = 2, bezier = "snappy", style = "popin 90%" })
+-- also drives the hyprexpo overview zoom
 hl.animation({ leaf = "windowsMove", enabled = true, speed = 4, bezier = "snappy", style = "slide" })
 
 -- layers
-hl.animation({ leaf = "layers", enabled = true, speed = 4, bezier = "layers", style = "fade" })
+hl.animation({ leaf = "layers", enabled = true, speed = 2, bezier = "smooth", style = "popin 90%" })
 
 -- fade
 hl.animation({ leaf = "fade", enabled = true, speed = 3, bezier = "layers" })
+hl.animation({ leaf = "fadeIn", enabled = true, speed = 3, bezier = "smooth" })
 
--- border (unused)
-hl.animation({ leaf = "border", enabled = true, speed = 3, bezier = "modern" })
+-- border
+hl.animation({ leaf = "border", enabled = true, speed = 2, bezier = "modern" })
 
--- workspaces
-hl.animation({ leaf = "workspaces", enabled = true, speed = 4, bezier = "snappy", style = "slidefade" })
+-- workspaces: short slide so the fade does most of the work
+hl.animation({ leaf = "workspaces", enabled = true, speed = 3, bezier = "quint", style = "slidefade 20%" })
 -- special workspace toggle (SUPER+Z)
-hl.animation({ leaf = "specialWorkspace", enabled = true, speed = 4, bezier = "snappy", style = "slidefadevert" })
+hl.animation({ leaf = "specialWorkspace", enabled = true, speed = 3, bezier = "smooth", style = "slidefadevert 20%" })
 -- fade when monitors turn on/off via DPMS
 hl.animation({ leaf = "fadeDpms", enabled = true, speed = 5, bezier = "modern" })
 
