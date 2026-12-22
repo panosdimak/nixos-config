@@ -400,6 +400,10 @@ hl.layer_rule({ name = "vicinae-blur", match = { namespace = "vicinae" }, blur =
 -- bar), so a Zen tab switch repaints into the backdrop. xray pins it to the wallpaper.
 hl.layer_rule({ name = "dms-bar-xray", match = { namespace = "^dms:bar$" }, xray = true })
 
+-- hyprshot grabs the moment slurp exits, so a closing animation on its overlay
+-- ends up in the screenshot. hyprpicker is the frozen screen behind it with -z.
+hl.layer_rule({ name = "screenshot-no-anim", match = { namespace = "^(selection|hyprpicker)$" }, no_anim = true })
+
 --------------------------------------------------------------------- gestures
 hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
 hl.gesture({ fingers = 4, direction = "down", action = "close" })
