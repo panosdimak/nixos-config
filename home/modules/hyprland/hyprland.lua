@@ -7,7 +7,7 @@
 
 --------------------------------------------------------------------- programs
 local terminal = "kitty"
-local fileManager = "dfiles"
+local fileManager = "dfiles open --new-window"
 local browser = "zen-beta"
 
 --------------------------------------------------------------------- colors
