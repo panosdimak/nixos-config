@@ -364,9 +364,10 @@ hl.window_rule({
   center = true,
 })
 
--- Float and center Dux Files open/save dialogs (portal file chooser)
+-- Float and center Dux Files open/save dialogs (portal file chooser).
+-- Chromium titles site-initiated pickers "<site> wants to save/open".
 hl.window_rule({
-  match = { class = "^dev\\.duxlabs\\.files$", title = "(Open|Save|Select|Upload|Export|Import|Choose|File Upload|Enter name of file).*" },
+  match = { class = "^dev\\.duxlabs\\.files$", title = "(Open|Save|Select|Upload|Export|Import|Choose|File Upload|Enter name of file).*|.* wants to (save|open|edit).*" },
   float = true,
   center = true,
 })
