@@ -34,9 +34,9 @@ end)
 --------------------------------------------------------------------- look & feel
 hl.config({
   general = {
-    gaps_in = 6,
-    gaps_out = 8,
-    border_size = 0,
+    gaps_in = 0,
+    gaps_out = 0,
+    border_size = 2,
     float_gaps = -1, -- floating windows inherit tiled gaps
     resize_on_border = false,
     allow_tearing = false,
@@ -57,7 +57,7 @@ hl.config({
     rounding = 4,
     rounding_power = 4,
     active_opacity = 1.0,
-    inactive_opacity = 0.95,
+    inactive_opacity = 1.0,
     shadow = {
       enabled = true,
       range = 6,
@@ -347,6 +347,10 @@ end
 
 --------------------------------------------------------------------- window rules
 hl.window_rule({ match = { class = ".*" }, suppress_event = "maximize" })
+
+-- no border when a workspace holds a single tiled (or one maximized) window
+hl.window_rule({ match = { float = false, workspace = "w[tv1]" }, border_size = 0 })
+hl.window_rule({ match = { float = false, workspace = "f[1]" }, border_size = 0 })
 
 hl.window_rule({
   match = { class = "^$", title = "^$", xwayland = true, float = true, fullscreen = false, pin = false },
