@@ -22,6 +22,12 @@
       url = "github:0xc000022070/zen-browser-flake";
     };
 
+    # Helium, a Chromium browser (not in nixpkgs)
+    helium = {
+      url = "github:amaanq/helium-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # San Francisco Fonts | Apple Fonts
     # apple-fonts = {
     #   url = "github:Lyndeno/apple-fonts.nix";

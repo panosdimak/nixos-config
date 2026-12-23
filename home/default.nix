@@ -80,7 +80,7 @@ in {
     # Internet
     inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.beta
     mullvad-browser
-    brave
+    inputs.helium.packages.${pkgs.stdenv.hostPlatform.system}.helium-widevine
     telegram-desktop
     signal-desktop
     qbittorrent
