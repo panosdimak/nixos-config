@@ -41,6 +41,18 @@ in {
       };
     };
 
+    # PipeWire only uses the rtprio limit directly if it can also renice
+    # itself. Otherwise it goes through rtkit and its data loop ends up at
+    # RR 20, below the DAW's audio threads.
+    security.pam.loginLimits = lib.mkIf cfg.lowLatency [
+      {
+        domain = "@audio";
+        item = "nice";
+        type = "-";
+        value = "-19";
+      }
+    ];
+
     musnix = lib.mkIf cfg.lowLatency {
       enable = true;
       rtirq.enable = true;
