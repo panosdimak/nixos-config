@@ -3,6 +3,8 @@
     enable = true;
     enableDefaultConfig = false;
 
+    includes = ["~/.dots/ssh/config"];
+
     settings."*" = {
       ForwardAgent = false;
       AddKeysToAgent = "confirm"; # adds keys but asks for approval
@@ -22,7 +24,7 @@
       User = "git";
       IdentityFile = "~/.ssh/id_ed25519";
     };
-    
+
     settings."desktop" = {
       HostName = "100.122.188.4";
       User = "panos";

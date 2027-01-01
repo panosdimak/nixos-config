@@ -18,6 +18,12 @@
           direnv allow
         }
       ''
+
+      ''
+        if [[ -f ~/.dots/bash/aliases.bash ]]; then
+          source ~/.dots/bash/aliases.bash
+        fi
+      ''
       # shpool starts shells from its daemon, so kitty never gets to inject its
       # shell integration there. Load it by hand so cwd tracking and remote
       # file links keep working inside shpool sessions. It has to come last,
