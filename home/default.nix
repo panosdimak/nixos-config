@@ -30,30 +30,21 @@ in {
 
   home.packages = with pkgs; [
     # Core utilities
-    coreutils
-    gnused
-    gawk
-    findutils
-    bashInteractive
-    curl
     wget
     zip
     unzip
-    tree
     fastfetch
     jq
 
     # Editors / Writing
     obsidian
     onlyoffice # wrapper above: XWayland + QT_SCALE_FACTOR for crisp scaling
-    evince
+    papers
     featherpad
     kdePackages.ghostwriter
 
     # Terminal / Shell
-    ghostty
     kitty-themes
-    starship
     lsd
     procs
     yazi
@@ -63,8 +54,6 @@ in {
 
     # Clipboard / Screenshot / OCR
     wl-clipboard
-    grim
-    slurp
     charm-freeze
     tesseract
 
@@ -72,8 +61,6 @@ in {
     celluloid
     gapless
     nomacs
-    qimgv
-    kdePackages.gwenview
     spotifast
     spotify
 
@@ -84,34 +71,22 @@ in {
     telegram-desktop
     signal-desktop
     qbittorrent
-    proton-vpn
     slack
     thunderbird
 
     # AI
     inputs.claude-desktop.packages.${pkgs.stdenv.hostPlatform.system}.default
 
-    # Theming
-    matugen
-
     # System utilities
-    nautilus
-    ffmpegthumbnailer # video thumbnails in nautilus
     btop
-    cpuid
-    cpu-x
-    hardinfo2
-    mission-center
     resources
     gnome-calculator
-    warp
     hyperfine
     wdisplays
 
     # Archive utils
     p7zip
     unrar
-    file-roller
 
     # Tools
     localsend
@@ -159,11 +134,4 @@ in {
     ];
     terminal = false;
   };
-
-  # The zen-beta.desktop file declares Icon=zen-browser, but no such file
-  # exists in the active icon themes. Quickshell-overview's icon lookup goes
-  # strictly by that name (no class-name fallback like DMS), so it renders the
-  # missing-icon rectangle. Symlink Fluent's zen-browser.svg into hicolor so
-  # the name resolves for every consumer.
-  home.file.".local/share/icons/hicolor/scalable/apps/zen-browser.svg".source = "${pkgs.fluent-icon-theme}/share/icons/Fluent-dark/scalable/apps/zen-browser.svg";
 }

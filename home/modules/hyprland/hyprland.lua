@@ -372,9 +372,8 @@ hl.window_rule({
   center = true,
 })
 
--- Prevent idle/lock while watching media (always for mpv, fullscreen-only for browsers)
-hl.window_rule({ match = { class = "mpv" }, idle_inhibit = "always" })
-hl.window_rule({ match = { class = "firefox" }, idle_inhibit = "fullscreen" })
+-- Prevent idle/lock while watching media (always for Celluloid, fullscreen-only for Zen)
+hl.window_rule({ match = { class = "io\\.github\\.celluloid_player\\.Celluloid" }, idle_inhibit = "always" })
 hl.window_rule({ match = { class = "zen-beta" }, idle_inhibit = "fullscreen" })
 
 -- Float, pin, and park picture-in-picture windows bottom-right
@@ -387,7 +386,7 @@ hl.window_rule({
 })
 
 -- Preserve aspect ratio when resizing media windows
-hl.window_rule({ match = { class = "mpv" }, keep_aspect_ratio = true })
+hl.window_rule({ match = { class = "io\\.github\\.celluloid_player\\.Celluloid" }, keep_aspect_ratio = true })
 
 -- Mark game windows for VRR/tearing
 hl.window_rule({ match = { class = "steam_app_.*" }, content = "game" })

@@ -9,8 +9,6 @@
     libnotify
     swappy
     networkmanagerapplet
-    blueman
-    hypridle
     hyprpicker
     # Fixes the window picker crashing when a special workspace has windows in it.
     # Drop once merged: https://github.com/Gustash/Hyprshot/pull/160
@@ -28,7 +26,6 @@
     playerctl
     libsecret
     bibata-cursors
-    colloid-icon-theme
     fluent-icon-theme
     kdePackages.breeze-icons
     qt6.qtwayland
@@ -39,7 +36,6 @@
     enable = true;
     package = pkgs.gvfs.override {samba = pkgs.samba;};
   };
-  services.tumbler.enable = true;
 
   services.samba-wsdd.enable = true;
 

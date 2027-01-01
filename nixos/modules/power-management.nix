@@ -4,7 +4,6 @@
   # Add power management tools to system packages
   environment.systemPackages = with pkgs; [
     powertop
-    tlp
   ];
 
   services.upower.enable = true;      # Battery info for desktop widgets

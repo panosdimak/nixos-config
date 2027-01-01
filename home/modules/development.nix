@@ -17,9 +17,7 @@
     valgrind
     binutils
     clang-tools
-    git
     ripgrep
-    fzf
     bat
     vscode
     zed-editor

@@ -3,10 +3,6 @@
   inputs,
   ...
 }: {
-  environment.systemPackages = with pkgs; [
-    inputs.quickshell.packages.${pkgs.stdenv.hostPlatform.system}.quickshell
-  ];
-
   programs.dux-shell = {
     enable = true;
     quickshell.package = inputs.quickshell.packages.${pkgs.stdenv.hostPlatform.system}.quickshell;
